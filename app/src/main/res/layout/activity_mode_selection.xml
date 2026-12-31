@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+    
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sélectionner un mode"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+    
+    <RadioGroup
+        android:id="@+id/rg_modes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+        
+        <RadioButton
+            android:id="@+id/rb_app_lock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔒 Verrouillage d'applications"
+            android:textSize="16sp" />
+        
+        <RadioButton
+            android:id="@+id/rb_focus_gps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📍 Focus GPS (position)"
+            android:textSize="16sp" />
+        
+        <RadioButton
+            android:id="@+id/rb_schedule"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏰ Planning horaire"
+            android:textSize="16sp" />
+        
+        <RadioButton
+            android:id="@+id/rb_disabled"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏸️ Désactivé"
+            android:textSize="16sp" />
+        
+    </RadioGroup>
+    
+    <Button
+        android:id="@+id/btn_configure"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Configurer le mode" />
+    
+    <Button
+        android:id="@+id/btn_activate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Activer" />
+    
+</LinearLayout>
