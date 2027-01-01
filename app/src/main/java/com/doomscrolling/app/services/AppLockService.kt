@@ -1,7 +1,9 @@
 package com.doomscrolling.app.services
 
 import android.accessibilityservice.AccessibilityService
+import android.content.Intent
 import android.view.accessibility.AccessibilityEvent
+import com.doomscrolling.app.LockScreenActivity
 import com.doomscrolling.app.modes.ModeManager
 
 /**
@@ -78,9 +80,9 @@ class AppLockService : AccessibilityService() {
     
     private fun showLockScreen(packageName: String) {
         // Launch the lock screen overlay
-        val intent = android.content.Intent(this, LockScreenActivity::class.java).apply {
+        val intent = Intent(this, LockScreenActivity::class.java).apply {
             putExtra("locked_package", packageName)
-            addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         startActivity(intent)
     }

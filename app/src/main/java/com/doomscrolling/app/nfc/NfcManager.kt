@@ -1,15 +1,20 @@
 package com.doomscrolling.app.nfc
 
 import android.app.Activity
+import android.content.Intent
+import android.content.IntentFilter
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.Ndef
+import android.nfc.tech.NdefDiscovery
 import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.os.Parcelable
+import android.app.PendingIntent
 import com.doomscrolling.app.models.AppMode
 import com.doomscrolling.app.models.NfcTag
 import org.json.JSONObject
+import java.net.URLDecoder
 
 /**
  * Manages NFC tag programming and reading
@@ -72,7 +77,7 @@ class NfcManager(private val activity: Activity) {
             val uri = record.toUri() ?: return null
             val query = uri.getQueryParameter("data") ?: return null
             
-            val json = JSONObject(android.net.URLDecoder.decode(query, "UTF-8"))
+            val json = JSONObject(URLDecoder.decode(query, "UTF-8"))
             
             NfcTag(
                 tagId = json.getString("tagId"),
@@ -89,15 +94,15 @@ class NfcManager(private val activity: Activity) {
      * Enable foreground dispatch to capture NFC intents
      */
     fun enableForegroundDispatch() {
-        val intent = android.content.Intent(activity, activity.javaClass).addFlags(
-            android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+        val intent = Intent(activity, activity.javaClass).addFlags(
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
         )
-        val pendingIntent = android.app.PendingIntent.getActivity(
-            activity, 0, intent, android.app.PendingIntent.FLAG_MUTABLE
+        val pendingIntent = PendingIntent.getActivity(
+            activity, 0, intent, PendingIntent.FLAG_MUTABLE
         )
         
-        val ndefFilter = android.content.IntentFilter(
-            android.nfc.tech.NdefDiscovery.ACTION_NDEF_DISCOVERED
+        val ndefFilter = IntentFilter(
+            NdefDiscovery.ACTION_NDEF_DISCOVERED
         )
         ndefFilter.addDataType("*/*")
         
