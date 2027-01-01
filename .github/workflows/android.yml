@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p $ANDROID_HOME/cmdline-tools
           cd $ANDROID_HOME/cmdline-tools
-          curl -o cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+          curl -L -o cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
           unzip -q cmdline-tools.zip
           mv cmdline-tools latest
           yes | latest/bin/sdkmanager --licenses
@@ -34,7 +34,7 @@ jobs:
       - name: Install Gradle
         run: |
           cd /tmp
-          curl -s https://services.gradle.org/distributions/gradle-8.2-bin.zip -o gradle.zip
+          curl -L -s https://services.gradle.org/distributions/gradle-8.2-bin.zip -o gradle.zip
           unzip -q gradle.zip
           sudo mv gradle-8.2 /opt/gradle
           echo "/opt/gradle/bin" >> $GITHUB_PATH
