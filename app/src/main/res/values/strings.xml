@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Doomscrolling App</string>
+    <string name="accessibility_service_description">Surveille l\'utilisation des applications pour appliquer les modes anti-doomscrolling</string>
+</resources>
