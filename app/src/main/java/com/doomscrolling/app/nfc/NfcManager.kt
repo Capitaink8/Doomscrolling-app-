@@ -6,7 +6,6 @@ import android.content.IntentFilter
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.Ndef
-import android.nfc.tech.NdefDiscovery
 import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.os.Parcelable
@@ -102,7 +101,7 @@ class NfcManager(private val activity: Activity) {
         )
         
         val ndefFilter = IntentFilter(
-            NdefDiscovery.ACTION_NDEF_DISCOVERED
+            NfcAdapter.ACTION_NDEF_DISCOVERED
         )
         ndefFilter.addDataType("*/*")
         
